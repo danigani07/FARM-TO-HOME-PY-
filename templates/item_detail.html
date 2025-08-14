@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Detail</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .item-image {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .item-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .item-details {
+            text-align: center;
+        }
+
+        .item-details p {
+            margin: 10px 0;
+        }
+
+        .item-details .stock-info {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ item.name }}</h1>
+        <div class="item-image">
+            {% if item.image_url %}
+                <img src="{{ item.image_url }}" alt="{{ item.name }}">
+            {% endif %}
+        </div>
+        <div class="item-details">
+            <p><strong>Price:</strong> Rs{{ item.price }}</p>
+            <p><strong>Description:</strong></p>
+            <p>{{ item.description }}</p>
+            <div class="stock-info">
+                <p><strong>Stock Available:</strong> {{ item.total_stock }} Kgs</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

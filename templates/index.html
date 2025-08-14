@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>வயலில் இருந்து வீட்டிற்கு (FARM-TO-HOME)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+            color: #333;
+            font-size: 2.0em;
+        }
+
+        .container {
+            margin-top: 20px;
+        }
+
+        a {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 1.2em;
+            color: #fff;
+            background-color: #007bff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #0056b3;
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .header-image {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+        }
+
+        .additional-info {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Poster Image -->
+    <img src="{{ url_for('static', filename='croppos.jpg') }}" alt="Crops Poster" class="header-image">
+
+    <div class="container">
+        <h1>வயலில் இருந்து வீட்டிற்கு (FARM-TO-HOME)</h1>
+        <div>
+            <a href="{{ url_for('login') }}">Login</a>
+            <p class="additional-info">Already have an account? Log in to manage your profile and orders.</p>
+        </div>
+        <div>
+            <a href="{{ url_for('register') }}">Register</a>
+            <p class="additional-info">New user? Register here to start shopping and managing your cart.</p>
+        </div>
+    </div>
+    <footer class="footer">
+        &copy; வயலில் இருந்து வீட்டிற்கு (FARM-TO-HOME) 2024. All rights reserved.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .item-tile {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .item {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 250px;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .item img {
+            width: 100%;
+            height: auto;
+            max-height: 150px;
+            object-fit: cover;
+        }
+
+        .item p {
+            margin: 10px 0;
+        }
+
+        .item-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .item-buttons button {
+            padding: 10px;
+            font-size: 0.9em;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .item-buttons .add-to-cart {
+            background-color: #007bff;
+        }
+
+        .item-buttons .add-to-cart:hover {
+            background-color: #0056b3;
+        }
+
+        .item-buttons .details {
+            background-color: #28a745;
+        }
+
+        .item-buttons .details:hover {
+            background-color: #e0fd00;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        form {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        input[type="number"], input[type="submit"] {
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        input[type="submit"] {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        label {
+            margin-right: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            color: #fff;
+        }
+
+        .alert.success {
+            background-color: #28a745;
+        }
+
+        .alert.danger {
+            background-color: #dc3545;
+        }
+
+        .disabled {
+            background-color: #ddd;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, {{ session['role'] }}</h1>
+        
+        <h2>Items Available for Purchase</h2>
+        <div class="item-tile">
+            {% for item in items %}
+            <div class="item">
+                {% if item.image_url %}
+                    <img src="{{ item.image_url }}" alt="{{ item.name }}">
+                {% endif %}
+                <p><strong>{{ item.name }}</strong></p>
+                <p>Rs{{ item.price }}</p>
+                <p>Stock: <span class="stock-quantity">{{ item.total_stock }}</span> Kgs</p>
+                <div class="item-buttons">
+                    <form action="{{ url_for('user_dashboard') }}" method="POST">
+                        <input type="hidden" name="item_id" value="{{ item.id }}">
+                        <input type="number" name="quantity" min="0" step="0.01" placeholder="0.00">
+                        <label for="quantity"> (in Kgs)</label>
+                        <input type="submit" value="Add to Cart" class="add-to-cart" data-stock="{{ item.total_stock }}">
+                    </form>
+                    <a href="{{ url_for('item_detail', item_id=item.id) }}" class="details">Detail</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <h2>Cart Summary</h2>
+        {% if cart_items_details %}
+        <ul>
+            {% for item, quantity in cart_items_details %}
+            <li>
+                <strong>{{ item.name }}</strong> - Rs{{ item.price }} x {{ quantity }}
+            </li>
+            {% endfor %}
+        </ul>
+        <p><strong>Total Amount:</strong> Rs{{ total_cart_amount }}</p>
+        <form action="{{ url_for('checkout') }}" method="get">
+            <input type="submit" value="Proceed to Checkout">
+        </form>
+        {% else %}
+        <p>Your cart is empty.</p>
+        {% endif %}
+
+        <h2>Order History</h2>
+        {% if order_details %}
+        <ul>
+            {% for item, quantity, total_amount, order_date in order_details %}
+            <li>
+                <strong>{{ item.name }}</strong> - Rs{{ total_amount }} ({{ quantity }} Kgs) - Ordered on {{ order_date.strftime('%Y-%m-%d %H:%M:%S') }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>You have not placed any orders yet.</p>
+        {% endif %}
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.add-to-cart');
+            buttons.forEach(button => {
+                const stock = parseFloat(button.getAttribute('data-stock'));
+                const form = button.closest('form');
+                const quantityInput = form.querySelector('input[name="quantity"]');
+                quantityInput.addEventListener('input', function () {
+                    const quantity = parseFloat(quantityInput.value);
+                    if (quantity > stock) {
+                        button.classList.add('disabled');
+                        button.disabled = true;
+                    } else {
+                        button.classList.remove('disabled');
+                        button.disabled = false;
+                    }
+                });
+                // Initial check on page load
+                const initialQuantity = parseFloat(quantityInput.value) || 0;
+                if (initialQuantity > stock) {
+                    button.classList.add('disabled');
+                    button.disabled = true;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
